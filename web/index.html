@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Laboratório de Concorrência Otimista</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="pagina">
+    <header class="topo">
+      <span class="selo"><span class="ponto"></span> Demonstração interativa</span>
+      <h1>Quem salvou por último nem sempre tem razão</h1>
+      <p class="sub">Duas pessoas abrem o mesmo cadastro ao mesmo tempo. Sem controle de versão, a segunda escrita apaga a primeira em silêncio. Com a versão do registro na escrita, a segunda pessoa recebe um conflito claro e decide o que fazer, sem perder o trabalho de ninguém.</p>
+    </header>
+
+    <section class="cartao" aria-label="Simulador de dois editores">
+      <div class="editores">
+        <div class="editor">
+          <h3>Editora Ana <span class="score" id="versao-ana">versão 1</span></h3>
+          <label>Telefone
+            <input id="telefone-ana" value="17999990000" autocomplete="off">
+          </label>
+          <label>Observação
+            <input id="observacao-ana" value="Cliente desde 2024" autocomplete="off">
+          </label>
+          <div class="acoes">
+            <button class="primario" id="salvar-ana" type="button">Salvar como Ana</button>
+            <button class="secundario" id="reler-ana" type="button">Reler cadastro</button>
+          </div>
+        </div>
+        <div class="editor">
+          <h3>Editor Bruno <span class="score" id="versao-bruno">versão 1</span></h3>
+          <label>Telefone
+            <input id="telefone-bruno" value="17999990000" autocomplete="off">
+          </label>
+          <label>Observação
+            <input id="observacao-bruno" value="Cliente desde 2024" autocomplete="off">
+          </label>
+          <div class="acoes">
+            <button class="primario" id="salvar-bruno" type="button">Salvar como Bruno</button>
+            <button class="secundario" id="reler-bruno" type="button">Reler cadastro</button>
+          </div>
+        </div>
+      </div>
+      <div class="guardado">
+        <span class="rotulo">Cadastro guardado agora</span>
+        <pre class="codigo" id="guardado"></pre>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="acoes">
+        <button class="secundario" id="reiniciar" type="button">Reiniciar demonstração</button>
+      </div>
+    </section>
+
+    <section class="grade" aria-label="Como funciona">
+      <article class="cartao passo">
+        <span class="numero">1</span>
+        <h2>Ler com a versão</h2>
+        <p>Cada leitura devolve os dados junto com a versão do registro. A tela guarda essa versão enquanto a pessoa edita.</p>
+      </article>
+      <article class="cartao passo">
+        <span class="numero">2</span>
+        <h2>Salvar conferindo</h2>
+        <p>A escrita só acontece se a versão atual ainda for a versão lida. Em SQL, isso é um UPDATE com a versão na cláusula WHERE.</p>
+      </article>
+      <article class="cartao passo">
+        <span class="numero">3</span>
+        <h2>Conflito sem perda</h2>
+        <p>Se outra pessoa salvou antes, a escrita é recusada com o equivalente ao HTTP 409, mostrando o registro atual para a pessoa reler e decidir.</p>
+      </article>
+    </section>
+
+    <footer class="rodape">
+      Projeto pessoal de estudo. Código e testes em
+      <a href="https://github.com/LowM1nt/optimistic-concurrency-lab">github.com/LowM1nt/optimistic-concurrency-lab</a>.
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
